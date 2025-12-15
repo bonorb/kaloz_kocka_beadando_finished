@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/hatter"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textview_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🏴‍☠️ Kalóz kocka"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Játékos nevek input -->
+    <EditText
+        android:id="@+id/player1_name_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Kalóz 1 neve"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/textview_id"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/player2_name_input"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"/>
+
+    <EditText
+        android:id="@+id/player2_name_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Kalóz 2 neve"
+        android:textColor="@android:color/white"
+        android:backgroundTint="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/textview_id"
+        app:layout_constraintStart_toEndOf="@id/player1_name_input"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- Mentés gomb -->
+    <Button
+        android:id="@+id/save_names_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Mentés"
+        app:layout_constraintTop_toBottomOf="@id/player1_name_input"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- Dobókocka -->
+    <ImageView
+        android:id="@+id/dice_id"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:contentDescription="Dobókocka"
+        app:srcCompat="@drawable/dice1"
+        app:layout_constraintTop_toBottomOf="@id/save_names_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:id="@+id/soron_jovo_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kalóz 1 jön"
+        android:textSize="20sp"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/dice_id"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"/>
+
+    <TextView
+        android:id="@+id/pontszam_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kör arany: 0"
+        android:textSize="18sp"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/soron_jovo_id"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/kaloz1_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🏴‍☠️ Kalóz 1: 0"
+        android:textSize="18sp"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/pontszam_id"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:id="@+id/kaloz2_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🏴‍☠️ Kalóz 2: 0"
+        android:textSize="18sp"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/pontszam_id"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:id="@+id/last_roll_id"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Legutóbbi dobás: 0"
+        android:textSize="16sp"
+        android:textColor="@android:color/white"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/kaloz1_text"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/dobas_id"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🎲 Dobás"
+        android:layout_margin="16dp"
+        app:layout_constraintEnd_toStartOf="@id/stop_id"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/last_roll_id"/>
+
+    <Button
+        android:id="@+id/stop_id"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🛑 Stop"
+        android:layout_margin="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/dobas_id"
+        app:layout_constraintTop_toBottomOf="@id/last_roll_id"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
